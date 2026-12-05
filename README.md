@@ -31,6 +31,18 @@ git add -A && git commit -m "说明这次改了什么" && git push
 
 **资源路径规则**：`public/` 下的静态资源一律用 `src/lib/base.js` 的 `asset()` 拼路径，不要写 `'/img/...'` 这种根路径，否则子路径部署会 404。
 
+## 部署（Vercel，第二份镜像）
+
+`vercel.json` 已按 Vite 配好：`npm ci` → `npm run build` → `dist`，根域名部署（base = `/`），并给 `assets` 打长缓存、`img/video` 打 7 天缓存。
+
+首次接入（网页操作，之后全自动）：
+
+1. 打开 https://vercel.com/new → 选 **Import Git Repository** → 授权并选中 `Kelsius-bit/portfolio`；
+2. Framework Preset 选 **Vite**（会自动填 `npm run build` / `dist`，与 `vercel.json` 一致，无需修改）；
+3. 点 **Deploy**。之后每次 push 到 `main`，Vercel 都会自动构建并发布，PR 还会生成预览地址。
+
+说明：Vercel Hobby 的「CLI 上传源码 100MB」上限不影响 Git 部署（Vercel 是拉仓库构建）；Hobby 允许个人作品集这类非商业用途，含每月 100GB 流量。`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` 已在 `build.env` 里设好，避免 CI 去下载 Chromium。
+
 ## 页面结构（单页 4 屏）
 
 | #  | 区块   | 组件              | 作用                                                     |
