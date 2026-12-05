@@ -15,11 +15,11 @@ npm run build   # 产出 dist/
 
 仓库 `portfolio` 推送到 `main` 后，`.github/workflows/deploy.yml` 会自动构建并发布：
 
-1. `actions/configure-pages` 自动开启 Pages（source = GitHub Actions）；
+1. Pages 已在仓库 Settings → Pages 里开启，source = GitHub Actions（`build_type: workflow`）；
 2. CI 里按仓库名算出 `VITE_BASE=/<repo>/`，`npm run build` 产出子路径版本的 `dist/`；
 3. `upload-pages-artifact` → `deploy-pages`，产物里带 `public/.nojekyll`（避免下划线文件被 Jekyll 过滤）。
 
-线上地址：`https://<用户名>.github.io/portfolio/`。
+线上地址：**https://kelsius-bit.github.io/portfolio/**（仓库 https://github.com/Kelsius-bit/portfolio，公开）。
 
 **更新内容**：改完文件后
 
