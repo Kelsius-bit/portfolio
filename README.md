@@ -11,6 +11,26 @@ npm run dev     # http://127.0.0.1:5273
 npm run build   # 产出 dist/
 ```
 
+## 部署（GitHub Pages）
+
+仓库 `portfolio` 推送到 `main` 后，`.github/workflows/deploy.yml` 会自动构建并发布：
+
+1. `actions/configure-pages` 自动开启 Pages（source = GitHub Actions）；
+2. CI 里按仓库名算出 `VITE_BASE=/<repo>/`，`npm run build` 产出子路径版本的 `dist/`；
+3. `upload-pages-artifact` → `deploy-pages`，产物里带 `public/.nojekyll`（避免下划线文件被 Jekyll 过滤）。
+
+线上地址：`https://<用户名>.github.io/portfolio/`。
+
+**更新内容**：改完文件后
+
+```bash
+git add -A && git commit -m "说明这次改了什么" && git push
+```
+
+推送即触发部署，约 1 分钟生效（Actions 页面可看进度）。浏览器缓存较顽固的图片，可给文件名加 `?v=2` 或直接改文件名。
+
+**资源路径规则**：`public/` 下的静态资源一律用 `src/lib/base.js` 的 `asset()` 拼路径，不要写 `'/img/...'` 这种根路径，否则子路径部署会 404。
+
 ## 页面结构（单页 4 屏）
 
 | #  | 区块   | 组件              | 作用                                                     |
@@ -24,7 +44,7 @@ npm run build   # 产出 dist/
 
 ```
 public/img/
-  portrait.jpg          人物照（从作品集 PDF 裁切）
+  portrait-2026.jpg     人物照（768×1024 原图，170KB）
   <project-dir>/        每个项目一个目录，文件名保持作品集原始命名
 public/video/
   *.mp4                 作品视频（H.264 / faststart，宽 720–1280，约 43MB 总）
@@ -113,10 +133,10 @@ ffmpeg -ss 1.5 -i out.mp4 -frames:v 1 -q:v 4 out.jpg   # 首帧海报
 
 ## 还差什么
 
-- [x] 简历 / 作品集 PDF：已放 `public/resume.pdf`（356KB）与 `public/portfolio.pdf`（41MB），联系区两个按钮直接下载，按钮文案不再显示「（待上传）」（`Contact.jsx` 仍用 HEAD 校验文件类型，文件缺失时自动回退为禁用态）
+- [x] 简历 / 作品集 PDF：已放 `public/resume.pdf`（356KB）与 `public/portfolio.pdf`（14.7MB），联系区两个按钮直接下载，按钮文案不再显示「（待上传）」（`Contact.jsx` 仍用 HEAD 校验文件类型，文件缺失时自动回退为禁用态）
 - [ ] 人物照现在是从 PDF 里裁的，有原图更好（3:4，建议 1200×1600）
 - [ ] 文化月现场照里的人脸已做模糊遮罩（`P30_01.jpg`），如换新图记得同样处理
-- [ ] 素材总量约 124MB（图 40MB + 视频 43MB + 作品集 PDF 41MB），正式发布前可再压一轮或转 WebP；PDF 建议压到 10MB 以内
+- [ ] 素材总量约 96MB（图 40MB + 视频 42MB + 作品集 PDF 14.7MB），仍在 GitHub Pages 单站 1GB 限额内；后续可压一轮转 WebP、视频降到 720p 以省流量
 
 ### 横幅叠屏（v0.10）
 
