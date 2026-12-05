@@ -1,0 +1,54 @@
+:root {
+  /* 色板 —— 白 68% / 近黑 22% / 品牌红 8% / 点缀 2% */
+  --bg: #ffffff;
+  --ink: #0d0809;
+  --ink-80: rgba(13, 8, 9, 0.8);
+  --red: #d00934;
+  --red-deep: #c90003;
+  --pink: #fad9da;
+  --muted: #999898;
+  --muted-2: #b9b7b7;
+  --hair: #e0e0e0;
+  --fill: #f0f0f0;
+  --fill-2: #e7e7e7;
+  --video-matte: #ece9e4;
+  --dark: #0d0809;
+
+  /* 字体 */
+  --font-sans: 'Inter Tight', 'Noto Sans SC', -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'HarmonyOS Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 字距 / 行高 */
+  --tracking-display: -0.045em;
+  --tracking-title: -0.035em;
+  --tracking-body: -0.01em;
+  --lh-display: 0.84;
+
+  /* 栅格 */
+  --max: 1700px;
+  --pad: 60px;
+  --gap: 24px;
+
+  /* 形状 */
+  --radius: 0;
+  --radius-pill: 999px;
+
+  /* 动效 */
+  --ease: cubic-bezier(0.14, 1, 0.34, 1);
+  --ease-spring: cubic-bezier(0.2, 1.3, 0.45, 1);
+  --dur: 0.6s;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --pad: 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --pad: 22px;
+    --gap: 16px;
+  }
+}

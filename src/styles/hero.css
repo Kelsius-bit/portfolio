@@ -1,0 +1,261 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: #050303;
+  color: #fff;
+  overflow: hidden;
+  /* 视差变量：--hp 滚动进度，--mx/--my 指针位置（-1~1），由 Hero.jsx 写入 */
+  --hp: 0;
+  --mx: 0;
+  --my: 0;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 4vh, 56px);
+  min-height: 100svh;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-top: 128px;
+  padding-bottom: 46px;
+}
+
+.hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero__eyebrow {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hero__top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hero__status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 26px);
+}
+
+.hero__title {
+  font-size: clamp(56px, 17.3vw, 296px);  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.78;
+  margin-left: -0.025em;
+  /* 逐字拆成 inline-block 后，浏览器会在字母之间找断行点，锁死为单行 */
+  white-space: nowrap;
+  /* 滚动时整体轻微上移、缩一点，像镜头推近；指针再给一层很小的横向视差 */
+  translate: calc(var(--mx) * 7px) calc(var(--hp) * -7vh + var(--my) * 5px);
+  scale: calc(1 - var(--hp) * 0.045);
+  will-change: transform;
+}
+
+/* 标题逐字升起（不用 overflow 裁切，避免大字号被截掉字脚） */
+.hero__char {
+  display: inline-block;
+}
+
+.hero__char > span {
+  display: inline-block;
+  animation: charIn 1.05s var(--ease) both;
+  animation-delay: calc(0.04s + var(--i) * 0.048s);
+}
+
+@keyframes charIn {
+  from {
+    opacity: 0;
+    translate: 0 0.16em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* 舞台反向位移并放大，和标题拉开层次 */
+.hero .stage {
+  scale: calc(1 + var(--hp) * 0.07);
+  translate: calc(var(--mx) * -9px) calc(var(--hp) * 3vh + var(--my) * -6px);
+  will-change: transform;
+}
+
+.hero__sub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 16px;
+  animation: heroIn 1.2s var(--ease) 0.2s both;
+  translate: 0 calc(var(--hp) * -2.4vh);
+}
+
+.hero__name {
+  font-size: clamp(19px, 1.5vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hero__name em {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hero__role {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+  animation: heroIn 1.2s var(--ease) 0.35s both;
+  translate: 0 calc(var(--hp) * 3vh);
+}
+
+.hero__intro {
+  max-width: 520px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  transition: color 0.4s var(--ease);
+}
+
+.hero__scroll:hover {
+  color: #fff;
+}
+
+.hero__scroll-line {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 1px;
+  background: #fff;
+  animation: slide 2.6s var(--ease) infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-20px);
+  }
+  60%,
+  100% {
+    transform: translateX(56px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(38px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .hero__actions {
+    justify-content: flex-start;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__inner {
+    padding-top: 100px;
+    padding-bottom: 36px;
+  }
+  .hero__sub {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hero__title {
+    /* 19vw 时最后一个 O 会被裁掉，收到 17vw 让整词完整 */
+    font-size: 17vw;
+  }
+}
