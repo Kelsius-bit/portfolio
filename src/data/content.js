@@ -19,7 +19,7 @@ export const profile = {
   // 简历 / 作品集 PDF：文件放进 public/ 后按钮自动变为可下载
   pdfs: [
     /* ?v= 用于绕过浏览器对同名 PDF 的旧缓存，download 仍是原文件名 */
-    { key: 'resume', label: '简历', href: `${asset('resume.pdf')}?v=20261206`, file: '梁琼方CV_2026.pdf' },
+    { key: 'resume', label: '简历', href: `${asset('resume.pdf')}?v=20261206b`, file: '梁琼方CV_2026.pdf' },
     { key: 'portfolio', label: '作品集', href: `${asset('portfolio.pdf')}?v=20261206`, file: '【Portfolio】梁琼方的作品集.pdf' },
   ],
   contactIntro: '从需求对接到落地执行，统筹物料、内容与活动，多方协作全程推进。',
